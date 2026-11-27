@@ -36,9 +36,7 @@ const IssueRisk = () => {
           {a}
         </Text>
       ))}
-      {r.facts.map((f) => (
-        <Text key={f}>{f}</Text>
-      ))}
+      <Text>{r.facts.join(' · ')}</Text>
     </Stack>
   );
 };

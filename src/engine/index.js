@@ -148,7 +148,11 @@ export function explainIssue({ issues, report, issueKey, now = Date.now(), confi
     `Estimate: ${issue.points !== null ? `${issue.points} pts` : issue.originalEstimateSec !== null ? `${Math.round(issue.originalEstimateSec / 3600)}h` : 'none'}`,
   ];
   const idle = daysBetween(issue.updated, now);
-  if (idle !== null) facts.push(`Last updated ${Math.floor(idle)} day(s) ago`);
+  if (idle !== null) {
+    const hours = Math.round(idle * 24);
+    const days = Math.floor(idle);
+    facts.push(`Last updated ${hours < 1 ? 'less than an hour' : hours < 24 ? `${hours} hour${hours === 1 ? '' : 's'}` : `${days} day${days === 1 ? '' : 's'}`} ago`);
+  }
   if (depth > 0) facts.push(`Blocked by ${blockers.join(', ')} (chain depth ${depth})`);
   if (issue.flagged) facts.push('Flagged as impediment');
 
