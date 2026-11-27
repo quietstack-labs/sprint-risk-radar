@@ -86,7 +86,7 @@ export function analyzeSprint({ issues, sprint = null, now = Date.now(), config:
       meta: c.meta,
     })),
     risks,
-    actions: dedupe(risks.map((r) => r.action)).slice(0, 7),
+    actions: topActions(risks).slice(0, 7),
     rebalance: suggestRebalance(issues, overrides),
     stats,
     generatedAt: new Date(now).toISOString(),
@@ -95,6 +95,34 @@ export function analyzeSprint({ issues, sprint = null, now = Date.now(), config:
 
 function dedupe(list) {
   return [...new Set(list)];
+}
+
+/**
+ * One action per risk, in rank order, except that issues waiting on the same blocker share a
+ * single "swarm on X" action, and a bottleneck already covered by that action is not repeated.
+ */
+export function topActions(risks) {
+  const waitingOn = new Map();
+  for (const r of risks) {
+    if (r.category !== 'blocked' || !r.blocker) continue;
+    if (!waitingOn.has(r.blocker)) waitingOn.set(r.blocker, []);
+    waitingOn.get(r.blocker).push(r.issueKeys[0]);
+  }
+  const merged = new Set();
+  const out = [];
+  for (const r of risks) {
+    const keys = r.blocker ? waitingOn.get(r.blocker) : null;
+    if (keys && keys.length > 1) {
+      if (merged.has(r.blocker)) continue;
+      merged.add(r.blocker);
+      out.push(`Swarm on ${r.blocker} first (it unblocks ${keys.join(', ')}); if it cannot land this sprint, descope ${keys.join(', ')} now rather than at the review.`);
+    } else if (r.bottleneck && (merged.has(r.bottleneck) || (waitingOn.get(r.bottleneck) || []).length > 1)) {
+      continue;
+    } else {
+      out.push(r.action);
+    }
+  }
+  return dedupe(out);
 }
 
 /** Explains one issue's risk using a report from analyzeSprint plus raw facts. */

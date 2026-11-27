@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NOW, loadScenario, mk, person } from './helpers.js';
-import { analyzeSprint, explainIssue, riskLevel, suggestRebalance } from '../src/engine/index.js';
+import { analyzeSprint, explainIssue, riskLevel, suggestRebalance, topActions } from '../src/engine/index.js';
 
 test('risky fixture: scores high with every risk category present', () => {
   const { issues, sprint } = loadScenario('search-risky-sprint.json');
@@ -160,4 +160,19 @@ test('suggestRebalance: never moves in-progress work and handles empty teams', (
   ];
   assert.equal(suggestRebalance(issues).moves.length, 0);
   assert.equal(suggestRebalance([]).note, 'No assigned open work to rebalance.');
+});
+
+test('topActions: issues waiting on the same blocker share one swarm action', () => {
+  const risks = [
+    { category: 'blocked', issueKeys: ['A-2', 'A-3'], blocker: 'A-3', action: 'Swarm on A-3 first (it unblocks A-2)' },
+    { category: 'blocked', issueKeys: ['A-4', 'A-3'], blocker: 'A-3', action: 'Swarm on A-3 first (it unblocks A-4)' },
+    { category: 'unassignedHighPriority', issueKeys: ['A-9'], action: 'Assign A-9 today.' },
+    { category: 'blocked', issueKeys: ['A-3', 'A-2', 'A-4'], bottleneck: 'A-3', action: 'Make A-3 the top priority.' },
+    { category: 'blocked', issueKeys: ['A-3', 'A-1'], blocker: 'A-1', action: 'Swarm on A-1 first (it unblocks A-3)' },
+  ];
+  assert.deepEqual(topActions(risks), [
+    'Swarm on A-3 first (it unblocks A-2, A-4); if it cannot land this sprint, descope A-2, A-4 now rather than at the review.',
+    'Assign A-9 today.',
+    'Swarm on A-1 first (it unblocks A-3)',
+  ]);
 });

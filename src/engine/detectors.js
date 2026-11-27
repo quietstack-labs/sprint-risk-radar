@@ -127,6 +127,7 @@ export function detectBlocked(issues, { config }) {
         ? `Swarm on ${blockers[0]} first (it unblocks ${issue.key}); if it cannot land this sprint, descope ${issue.key} now rather than at the review.`
         : `Resolve the impediment on ${issue.key} or move it out of the sprint.`,
       weight: severity === 'high' ? 9 : 6,
+      blocker: blockers[0] || null,
     });
   }
 
@@ -143,6 +144,7 @@ export function detectBlocked(issues, { config }) {
       explanation: `${blocker} blocks ${openBlocked.join(', ')}. Every day it slips delays all of them.`,
       action: `Make ${blocker} the team's top priority today and pair on it.`,
       weight: 5,
+      bottleneck: blocker,
     });
   }
   return finish('blocked', risks, config);
