@@ -1,5 +1,7 @@
 # SUBMIT.md: owner checklist for Codegeist 2026
 
+> **No Node upgrade needed:** Forge CLI 16 runs via `npx -y -p node@24 -p @forge/cli@16 forge <command>` (verified 2026-11-27, prints 16.0.0).
+
 Deadline: **Tuesday 22 December 2026, 12:00 PT** (= 23 Dec 05:00 KST). Aim to submit by
 **18 Dec** to leave time for install-link testing.
 Devpost: <https://codegeist2026.devpost.com>. Category: **Apps for Software Teams**.
