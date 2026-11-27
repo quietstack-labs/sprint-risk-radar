@@ -13,6 +13,7 @@ import {
   detectScopeCreep,
   detectStale,
   detectUnassignedHighPriority,
+  humanDuration,
 } from '../src/engine/detectors.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -216,4 +217,12 @@ test('schedule lag: compares elapsed time against completed points', () => {
   const early = detectScheduleLag(issues, { ...ctx, now: Date.parse('2026-11-17T09:00:00.000Z') });
   assert.equal(early.risks.length, 0);
   assert.equal(detectScheduleLag(issues, { ...ctx, sprint: null }).meta.skipped, 'no sprint dates');
+});
+
+test('humanDuration: days, hours and minutes', () => {
+  assert.equal(humanDuration(7.14), '7.1 days');
+  assert.equal(humanDuration(7.9, { whole: true }), '7 days');
+  assert.equal(humanDuration(1), '1 day');
+  assert.equal(humanDuration(0.25), '6 hours');
+  assert.equal(humanDuration(0.02), '29 minutes');
 });

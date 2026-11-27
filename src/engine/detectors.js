@@ -10,6 +10,14 @@ const HOUR_MS = 60 * 60 * 1000;
 export const isOpen = (issue) => issue.statusCategory !== 'done';
 export const isInProgress = (issue) => issue.statusCategory === 'indeterminate';
 const round1 = (n) => Math.round(n * 10) / 10;
+
+/** "7 days", "1 day", "5 hours", "40 minutes": readable at any threshold, including sub-day demo settings. */
+export function humanDuration(days, { whole = false } = {}) {
+  const plural = (n, unit) => `${n} ${unit}${n === 1 ? '' : 's'}`;
+  if (days >= 1) return plural(whole ? Math.floor(days) : round1(days), 'day');
+  if (days * 24 >= 1) return plural(whole ? Math.floor(days * 24) : round1(days * 24), 'hour');
+  return plural(Math.max(1, Math.round(days * 1440)), 'minute');
+}
 const cap = (value, max) => Math.min(max, Math.max(0, value));
 
 export function issueWeight(issue, config) {
@@ -37,8 +45,8 @@ export function detectStale(issues, { now, config }) {
       category: 'stale',
       severity,
       issueKeys: [issue.key],
-      title: `${issue.key} has not moved for ${Math.floor(idleDays)} days`,
-      explanation: `"${issue.summary}" is ${issue.status} but has had no update for ${round1(idleDays)} days (threshold ${config.staleDays}). Silent in-progress work is the most common early sign of a hidden blocker.`,
+      title: `${issue.key} has not moved for ${humanDuration(idleDays, { whole: true })}`,
+      explanation: `"${issue.summary}" is ${issue.status} but has had no update for ${humanDuration(idleDays)} (threshold ${humanDuration(config.staleDays)}). Silent in-progress work is the most common early sign of a hidden blocker.`,
       action: issue.assignee
         ? `Ask ${issue.assignee.displayName} for a status check on ${issue.key} in stand-up; split it or flag it if it is stuck.`
         : `${issue.key} is in progress with no assignee: assign an owner or move it back to To Do.`,
