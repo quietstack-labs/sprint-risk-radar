@@ -19,7 +19,8 @@ modules:
   rovo:agent:
     - key: sprint-risk-coach
       name: Sprint Risk Coach
-      description: Scores delivery risk in the active Jira sprint and tells the team exactly what to do about it.
+      description: Scores delivery risk in the active Jira sprint and tells the team
+        exactly what to do about it.
       icon: resource:icons;radar.svg
       prompt: |
         You are Sprint Risk Coach, an agile delivery coach for software teams using Jira.
@@ -72,17 +73,17 @@ modules:
       name: Get sprint risk
       function: get-sprint-risk-fn
       actionVerb: GET
-      description: |
-        Analyse the active sprint of a Jira project (or open project issues when there is no
-        sprint) and return a 0-100 delivery risk score, level, ranked risks with explanations
-        and affected issue keys, and suggested actions. Use when the user asks how risky the
-        sprint is, what might slip, or what the team should focus on.
+      description: >-
+        Score delivery risk (0-100) for a Jira project's active sprint: level, ranked risks
+        with issue keys and explanations, and suggested actions. Use when asked how risky the
+        sprint is, what might slip, or what to focus on.
       inputs:
         projectKey:
           title: Project key
           type: string
           required: false
-          description: Jira project key such as "ENG". Defaults to the project in the current context.
+          description: Jira project key such as "ENG". Defaults to the project in the
+            current context.
         sprintId:
           title: Sprint id
           type: integer
@@ -110,17 +111,17 @@ modules:
       name: Suggest rebalance
       function: suggest-rebalance-fn
       actionVerb: GET
-      description: |
-        Propose concrete reassignments for a Jira project's active sprint: give unassigned
-        high-priority issues an owner and move not-started work away from overloaded people.
-        Read-only: it never changes Jira. Use when the user asks who is overloaded or how to
-        rebalance work.
+      description: >-
+        Propose read-only reassignments for a Jira project's active sprint: owners for
+        unassigned high-priority issues and moves away from overloaded people. Use when asked
+        who is overloaded or how to rebalance.
       inputs:
         projectKey:
           title: Project key
           type: string
           required: false
-          description: Jira project key such as "ENG". Defaults to the project in the current context.
+          description: Jira project key such as "ENG". Defaults to the project in the
+            current context.
         sprintId:
           title: Sprint id
           type: integer
@@ -150,20 +151,16 @@ permissions:
     - read:jira-work
 
 app:
-  # Replaced by `forge register` with your real app id.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/c937ef91-c02c-41df-9ae2-b5e2813fec23
   runtime:
     name: nodejs24.x
     memoryMB: 256
     architecture: arm64
-  # app.rovo metadata: the Forge docs say it becomes mandatory for rovo:mcp apps on
-  # 2027-01-05, but @forge/manifest 13.9.1 (Forge CLI 16.0.0, Nov 2026) still rejects it
-  # ("app should NOT have additional property 'rovo'"). Uncomment once `forge lint` accepts it.
-  # rovo:
-  #   tag: srradar
-  #   description: Jira sprint delivery-risk score, risk explanations and rebalance suggestions
-  #   keywords:
-  #     - sprint-risk
-  #     - jira
-  #     - agile
-  #     - delivery
+  rovo:
+    tag: srradar
+    description: Jira sprint delivery-risk score, risk explanations and rebalance suggestions
+    keywords:
+      - sprint-risk
+      - jira
+      - agile
+      - delivery
