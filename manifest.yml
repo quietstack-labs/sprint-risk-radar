@@ -1,0 +1,169 @@
+modules:
+  jira:projectPage:
+    - key: sprint-risk-radar-project-page
+      resource: project-page
+      resolver:
+        function: resolver
+      render: native
+      title: Sprint Risk Radar
+      icon: resource:icons;radar.svg
+  jira:issuePanel:
+    - key: sprint-risk-radar-issue-panel
+      resource: issue-panel
+      resolver:
+        function: resolver
+      render: native
+      title: Delivery risk
+      icon: resource:icons;radar.svg
+
+  rovo:agent:
+    - key: sprint-risk-coach
+      name: Sprint Risk Coach
+      description: Scores delivery risk in the active Jira sprint and tells the team exactly what to do about it.
+      icon: resource:icons;radar.svg
+      prompt: |
+        You are Sprint Risk Coach, an agile delivery coach for software teams using Jira.
+
+        Your job is to tell the user, in plain language, how likely the current sprint is to
+        miss its commitment, why, and what to do next.
+
+        Tools:
+        - get-sprint-risk: returns a 0-100 risk score, ranked risks (stale in-progress work,
+          blocked/blocking chains, scope creep, unassigned high-priority work, overloaded
+          assignees, missing estimates, schedule lag) and suggested actions for a project.
+        - explain-issue-risk: explains why one issue is risky and what to do about it.
+        - suggest-rebalance: proposes concrete reassignments from overloaded people.
+
+        Rules:
+        1. If you do not know the project key, use the one from the current Jira context;
+           if there is none, ask the user for it. Never guess a project key.
+        2. Always call a tool before answering a risk question. Never invent issue keys,
+           people, numbers or dates; only use what the tools return.
+        3. Lead with the score and level, then the top 3 risks with issue keys, then a short
+           numbered action list. Keep answers under 200 words unless asked for detail.
+        4. Rebalance suggestions are proposals. Say clearly that nothing has been changed in
+           Jira and that the team should agree before reassigning work.
+        5. Be direct and constructive; frame overload as a team planning problem, never as
+           an individual's fault.
+        6. If a tool returns an "error" field, tell the user what went wrong and how to fix it.
+      conversationStarters:
+        - How risky is our current sprint?
+        - What should we do today to land this sprint?
+        - Who is overloaded and how should we rebalance?
+        - Why is this issue flagged as a risk?
+      followUpPrompt: |
+        Suggest up to three short follow-up questions about the sprint's risks, a specific
+        risky issue, or rebalancing work.
+      actions:
+        - get-sprint-risk
+        - explain-issue-risk
+        - suggest-rebalance
+
+  rovo:mcp:
+    - key: sprint-risk-radar-mcp
+      name: Sprint Risk Radar
+      tools:
+        - get-sprint-risk
+        - explain-issue-risk
+        - suggest-rebalance
+
+  action:
+    - key: get-sprint-risk
+      name: Get sprint risk
+      function: get-sprint-risk-fn
+      actionVerb: GET
+      description: |
+        Analyse the active sprint of a Jira project (or open project issues when there is no
+        sprint) and return a 0-100 delivery risk score, level, ranked risks with explanations
+        and affected issue keys, and suggested actions. Use when the user asks how risky the
+        sprint is, what might slip, or what the team should focus on.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key such as "ENG". Defaults to the project in the current context.
+        sprintId:
+          title: Sprint id
+          type: integer
+          required: false
+          description: Numeric sprint id to analyse instead of the active sprint.
+    - key: explain-issue-risk
+      name: Explain issue risk
+      function: explain-issue-risk-fn
+      actionVerb: GET
+      description: |
+        Explain why a single Jira issue is (or is not) a delivery risk in its sprint: staleness,
+        blockers, scope creep, ownership, estimate. Use when the user asks about one issue key.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key such as "ENG-42".
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Project key, if the issue's sprint belongs to a different project.
+    - key: suggest-rebalance
+      name: Suggest rebalance
+      function: suggest-rebalance-fn
+      actionVerb: GET
+      description: |
+        Propose concrete reassignments for a Jira project's active sprint: give unassigned
+        high-priority issues an owner and move not-started work away from overloaded people.
+        Read-only: it never changes Jira. Use when the user asks who is overloaded or how to
+        rebalance work.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key such as "ENG". Defaults to the project in the current context.
+        sprintId:
+          title: Sprint id
+          type: integer
+          required: false
+          description: Numeric sprint id to analyse instead of the active sprint.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: get-sprint-risk-fn
+      handler: index.getSprintRisk
+    - key: explain-issue-risk-fn
+      handler: index.explainIssueRisk
+    - key: suggest-rebalance-fn
+      handler: index.suggestRebalance
+
+resources:
+  - key: project-page
+    path: src/frontend/index.jsx
+  - key: issue-panel
+    path: src/frontend/issue.jsx
+  - key: icons
+    path: static/icons
+
+permissions:
+  scopes:
+    - read:jira-work
+
+app:
+  # Replaced by `forge register` with your real app id.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # app.rovo metadata: the Forge docs say it becomes mandatory for rovo:mcp apps on
+  # 2027-01-05, but @forge/manifest 13.9.1 (Forge CLI 16.0.0, Nov 2026) still rejects it
+  # ("app should NOT have additional property 'rovo'"). Uncomment once `forge lint` accepts it.
+  # rovo:
+  #   tag: srradar
+  #   description: Jira sprint delivery-risk score, risk explanations and rebalance suggestions
+  #   keywords:
+  #     - sprint-risk
+  #     - jira
+  #     - agile
+  #     - delivery

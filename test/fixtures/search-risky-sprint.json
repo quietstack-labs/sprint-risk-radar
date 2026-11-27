@@ -1,0 +1,795 @@
+{
+  "issues": [
+    {
+      "id": "10000",
+      "key": "ENG-1",
+      "fields": {
+        "summary": "Payment provider webhook retries",
+        "status": {
+          "name": "In Progress",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "name": "High"
+        },
+        "assignee": {
+          "accountId": "5f-alice",
+          "displayName": "Alice Kim"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-13T09:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-13T09:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": 5,
+        "customfield_10020": [
+          {
+            "id": 41,
+            "name": "ENG Sprint 41",
+            "state": "closed",
+            "boardId": 7,
+            "startDate": "2026-11-02T09:00:00.000Z",
+            "endDate": "2026-11-16T08:00:00.000Z",
+            "completeDate": "2026-11-16T08:30:00.000Z"
+          },
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 1,
+        "histories": [
+          {
+            "id": "h-2026-11-14T16:00:00.000+0000",
+            "created": "2026-11-14T16:00:00.000+0000",
+            "author": {
+              "accountId": "5f-cara",
+              "displayName": "Cara Osei"
+            },
+            "items": [
+              {
+                "field": "Sprint",
+                "fieldtype": "custom",
+                "fieldId": "customfield_10020",
+                "from": "41",
+                "fromString": "",
+                "to": "41, 42",
+                "toString": "ENG Sprint 42"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "10001",
+      "key": "ENG-2",
+      "fields": {
+        "summary": "Checkout address form validation",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-bob",
+          "displayName": "Bob Diaz"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-19T15:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-17T10:00:00.000+0000",
+        "issuelinks": [
+          {
+            "id": "l-ENG-3-in",
+            "type": {
+              "id": "10000",
+              "name": "Blocks",
+              "inward": "is blocked by",
+              "outward": "blocks"
+            },
+            "inwardIssue": {
+              "id": "3",
+              "key": "ENG-3",
+              "fields": {
+                "summary": "Linked ENG-3",
+                "status": {
+                  "name": "In Progress",
+                  "statusCategory": {
+                    "id": 4,
+                    "key": "indeterminate",
+                    "name": "In Progress"
+                  }
+                },
+                "priority": {
+                  "name": "Medium"
+                },
+                "issuetype": {
+                  "name": "Task",
+                  "subtask": false
+                }
+              }
+            }
+          }
+        ],
+        "timeoriginalestimate": null,
+        "customfield_10016": 3,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10002",
+      "key": "ENG-3",
+      "fields": {
+        "summary": "Tax calculation service",
+        "status": {
+          "name": "In Progress",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-bob",
+          "displayName": "Bob Diaz"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-19T11:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-19T11:00:00.000+0000",
+        "issuelinks": [
+          {
+            "id": "l-ENG-9-in",
+            "type": {
+              "id": "10000",
+              "name": "Blocks",
+              "inward": "is blocked by",
+              "outward": "blocks"
+            },
+            "inwardIssue": {
+              "id": "9",
+              "key": "ENG-9",
+              "fields": {
+                "summary": "Linked ENG-9",
+                "status": {
+                  "name": "To Do",
+                  "statusCategory": {
+                    "id": 2,
+                    "key": "new",
+                    "name": "To Do"
+                  }
+                },
+                "priority": {
+                  "name": "Medium"
+                },
+                "issuetype": {
+                  "name": "Task",
+                  "subtask": false
+                }
+              }
+            }
+          },
+          {
+            "id": "l-ENG-2-out",
+            "type": {
+              "id": "10000",
+              "name": "Blocks",
+              "inward": "is blocked by",
+              "outward": "blocks"
+            },
+            "outwardIssue": {
+              "id": "2",
+              "key": "ENG-2",
+              "fields": {
+                "summary": "Linked ENG-2",
+                "status": {
+                  "name": "To Do",
+                  "statusCategory": {
+                    "id": 2,
+                    "key": "new",
+                    "name": "To Do"
+                  }
+                },
+                "priority": {
+                  "name": "Medium"
+                },
+                "issuetype": {
+                  "name": "Task",
+                  "subtask": false
+                }
+              }
+            }
+          },
+          {
+            "id": "l-ENG-4-out",
+            "type": {
+              "id": "10000",
+              "name": "Blocks",
+              "inward": "is blocked by",
+              "outward": "blocks"
+            },
+            "outwardIssue": {
+              "id": "4",
+              "key": "ENG-4",
+              "fields": {
+                "summary": "Linked ENG-4",
+                "status": {
+                  "name": "To Do",
+                  "statusCategory": {
+                    "id": 2,
+                    "key": "new",
+                    "name": "To Do"
+                  }
+                },
+                "priority": {
+                  "name": "Medium"
+                },
+                "issuetype": {
+                  "name": "Task",
+                  "subtask": false
+                }
+              }
+            }
+          }
+        ],
+        "timeoriginalestimate": null,
+        "customfield_10016": 5,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10003",
+      "key": "ENG-4",
+      "fields": {
+        "summary": "Order summary page",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-cara",
+          "displayName": "Cara Osei"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-19T15:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-17T10:00:00.000+0000",
+        "issuelinks": [
+          {
+            "id": "l-ENG-3-in",
+            "type": {
+              "id": "10000",
+              "name": "Blocks",
+              "inward": "is blocked by",
+              "outward": "blocks"
+            },
+            "inwardIssue": {
+              "id": "3",
+              "key": "ENG-3",
+              "fields": {
+                "summary": "Linked ENG-3",
+                "status": {
+                  "name": "In Progress",
+                  "statusCategory": {
+                    "id": 4,
+                    "key": "indeterminate",
+                    "name": "In Progress"
+                  }
+                },
+                "priority": {
+                  "name": "Medium"
+                },
+                "issuetype": {
+                  "name": "Task",
+                  "subtask": false
+                }
+              }
+            }
+          },
+          {
+            "id": "l-ENG-8-out",
+            "type": {
+              "id": "10003",
+              "name": "Relates",
+              "inward": "relates to",
+              "outward": "relates to"
+            },
+            "outwardIssue": {
+              "id": "8",
+              "key": "ENG-8",
+              "fields": {
+                "summary": "Linked ENG-8",
+                "status": {
+                  "name": "Done",
+                  "statusCategory": {
+                    "id": 3,
+                    "key": "done",
+                    "name": "Done"
+                  }
+                },
+                "priority": {
+                  "name": "Medium"
+                },
+                "issuetype": {
+                  "name": "Task",
+                  "subtask": false
+                }
+              }
+            }
+          }
+        ],
+        "timeoriginalestimate": null,
+        "customfield_10016": 2,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10004",
+      "key": "ENG-5",
+      "fields": {
+        "summary": "Hotfix: duplicate charges on retry",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Highest"
+        },
+        "assignee": null,
+        "issuetype": {
+          "name": "Bug",
+          "subtask": false
+        },
+        "created": "2026-11-18T08:00:00.000+0000",
+        "updated": "2026-11-19T15:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-17T10:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": 8,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 1,
+        "histories": [
+          {
+            "id": "h-2026-11-18T08:30:00.000+0000",
+            "created": "2026-11-18T08:30:00.000+0000",
+            "author": {
+              "accountId": "5f-cara",
+              "displayName": "Cara Osei"
+            },
+            "items": [
+              {
+                "field": "Sprint",
+                "fieldtype": "custom",
+                "fieldId": "customfield_10020",
+                "from": "",
+                "fromString": "",
+                "to": "42",
+                "toString": "ENG Sprint 42"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "10005",
+      "key": "ENG-6",
+      "fields": {
+        "summary": "Marketing banner copy",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Low"
+        },
+        "assignee": {
+          "accountId": "5f-alice",
+          "displayName": "Alice Kim"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-19T10:00:00.000+0000",
+        "updated": "2026-11-19T15:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-17T10:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": null,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10006",
+      "key": "ENG-7",
+      "fields": {
+        "summary": "Cart persistence across devices",
+        "status": {
+          "name": "In Review",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-alice",
+          "displayName": "Alice Kim"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-19T17:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-19T17:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": 8,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10007",
+      "key": "ENG-8",
+      "fields": {
+        "summary": "Analytics events for checkout",
+        "status": {
+          "name": "Done",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-cara",
+          "displayName": "Cara Osei"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-18T12:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-18T12:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": 3,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10008",
+      "key": "ENG-10",
+      "fields": {
+        "summary": "Saved cards UI",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-alice",
+          "displayName": "Alice Kim"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-19T15:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-17T10:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": 5,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10009",
+      "key": "ENG-11",
+      "fields": {
+        "summary": "Accessibility audit fixes",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-bob",
+          "displayName": "Bob Diaz"
+        },
+        "issuetype": {
+          "name": "Story",
+          "subtask": false
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-19T15:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-17T10:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": null,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": [
+          {
+            "id": "10019",
+            "value": "Impediment"
+          }
+        ]
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    },
+    {
+      "id": "10010",
+      "key": "ENG-12",
+      "fields": {
+        "summary": "Write unit tests for tax service",
+        "status": {
+          "name": "To Do",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do"
+          }
+        },
+        "priority": {
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "5f-bob",
+          "displayName": "Bob Diaz"
+        },
+        "issuetype": {
+          "name": "Sub-task",
+          "subtask": true
+        },
+        "created": "2026-11-10T10:00:00.000+0000",
+        "updated": "2026-11-19T15:00:00.000+0000",
+        "statuscategorychangedate": "2026-11-17T10:00:00.000+0000",
+        "issuelinks": [],
+        "timeoriginalestimate": null,
+        "customfield_10016": null,
+        "customfield_10020": [
+          {
+            "id": 42,
+            "name": "ENG Sprint 42",
+            "state": "active",
+            "boardId": 7,
+            "goal": "Checkout v2",
+            "startDate": "2026-11-16T09:00:00.000Z",
+            "endDate": "2026-11-30T09:00:00.000Z"
+          }
+        ],
+        "customfield_10021": null
+      },
+      "changelog": {
+        "startAt": 0,
+        "maxResults": 100,
+        "total": 0,
+        "histories": []
+      }
+    }
+  ],
+  "isLast": true
+}
