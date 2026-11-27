@@ -201,7 +201,7 @@ export function suggestRebalance(issues, overrides = {}) {
       from: null,
       to: { accountId: to.accountId, displayName: to.displayName },
       points: w,
-      reason: `${issue.priority} priority and unassigned; ${to.displayName} has the most capacity (${round1(to.points)} pts).`,
+      reason: `${issue.priority} priority and unassigned; ${to.displayName} has the lightest load (${round1(to.points)} open pts).`,
     });
     to.points += w;
   }
