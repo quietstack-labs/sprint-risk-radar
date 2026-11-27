@@ -126,6 +126,18 @@ test('scope creep: skipped without a sprint start date, empty when nothing was a
   assert.equal(detectScopeCreep([mk('H-1', { addedToSprintAt: 0 })], ctx).risks.length, 0);
 });
 
+test('scope creep: a backdated sprint start does not turn the planned scope into creep', () => {
+  const start = Date.parse(sprint.startDate);
+  const planned = start + 5 * DAY; // sprint created and filled 5 days after its (backdated) start date
+  const issues = [
+    mk('J-1', { points: 5, addedToSprintAt: planned }),
+    mk('J-2', { points: 5, addedToSprintAt: planned + 60 * 1000 }),
+    mk('J-3', { points: 5, addedToSprintAt: planned + DAY }),
+  ];
+  const res = detectScopeCreep(issues, ctx);
+  assert.deepEqual(res.risks[0].issueKeys, ['J-3']);
+});
+
 // --- unassigned high priority ----------------------------------------------
 test('unassigned high-priority: only open, unassigned, rank <= 2', () => {
   const issues = [

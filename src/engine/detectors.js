@@ -154,7 +154,12 @@ export function detectBlocked(issues, { config }) {
 export function detectScopeCreep(issues, { sprint, config }) {
   const start = sprint ? toTime(sprint.startDate) : null;
   if (start === null) return finish('scopeCreep', [], config, { skipped: 'no active sprint start date' });
-  const cutoff = start + config.scopeCreepGraceHours * HOUR_MS;
+  // A sprint whose start date was set in the past (backdated) gets all of its issues
+  // "after" the start. Planning can't happen before the first issue joins the sprint, so the
+  // baseline is the later of the start date and the earliest time any issue was added.
+  const addTimes = issues.map((i) => i.addedToSprintAt).filter((t) => t !== null);
+  const baseline = addTimes.length > 0 ? Math.max(start, Math.min(...addTimes)) : start;
+  const cutoff = baseline + config.scopeCreepGraceHours * HOUR_MS;
   const added = issues.filter((i) => i.addedToSprintAt !== null && i.addedToSprintAt > cutoff);
   if (added.length === 0) return finish('scopeCreep', [], config);
 

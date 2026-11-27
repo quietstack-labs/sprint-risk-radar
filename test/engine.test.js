@@ -91,7 +91,7 @@ test('score is capped at 100 and empty input scores 0', () => {
         priorityRank: 1,
         priority: 'Highest',
         points: null,
-        addedToSprintAt: start + 10 * 86400000,
+        addedToSprintAt: i === 0 ? start - 86400000 : start + 10 * 86400000,
         assignee: i % 10 === 0 ? person('busy') : null,
         links: [{ direction: 'blockedBy', key: `Z-${i + 1}`, statusCategory: 'indeterminate' }],
       }),
