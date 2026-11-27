@@ -5,6 +5,13 @@
 An explainable 0-100 risk score for your Jira sprint, with what to do today. Built with Forge
 UI Kit, a Rovo agent, and MCP tools any AI client can use.
 
+## Links
+
+- **Installation link (production)**: https://developer.atlassian.com/console/install/c937ef91-c02c-41df-9ae2-b5e2813fec23?signature=AYABeIF2CEXOvKVpFBpW51lyKYwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbBck%2F0F5VtbeXLKxG9AM4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCCKO4BjyhzSMBlCMwIBEIA7Q5MIkc2ZpxPIA2dk%2BVQZeOr9xyhEsaImm7KINObsxoDj3Z02iPlX%2BYCPmiipJOZ61oa5lpVcoDfUSpYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEl9QoFxXXBh3%2Bt4bh8344pAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2B8H8StaldqwztxxaAgEQgDs3pXfxRcgYwC7U0p7fqBkObKtPMJdHPSOMwWwx47kd3fHpHSrupkFjnf02yqKzNxZkHeQw2xn4d7D1rQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAb9lquSBbHGydpsxcomnOu4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzYrdRqkYCk9QlmRzcCARCAOx21%2BaR2Na7dvccMFi2MbCszuOKZrP69E%2BMNMkyKrjqOyhrJnWaZwP8ZSN%2BpCoRU%2FO8k8CSk2kzajf%2BEAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE%2B7Hj7jywiARDGRdSPsBY%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL8OrvnSJTfEicgQjl81hRjBwfUIDxN5YY%2B7tLw1kHU5Q2xDbHAIQFhhFX5KdCYKXv0lh3P0Z1GkzTa9YgPg02%2BL%2Bc%3D&product=jira
+- **Source code**: https://github.com/quietstack-labs/sprint-risk-radar
+- **Demo video**: _(YouTube URL, to be added after upload)_
+- **Category**: Apps for Software Teams. **Bonus prizes**: Best Agents (Rovo), Best app with Atlassian MCP.
+
 ## Inspiration
 
 Every team we've worked with has had the same sprint review: "We didn't see that coming."
@@ -58,7 +65,7 @@ It shows up in four places, all backed by the same tested engine:
 - **A pure risk engine** (`src/engine/*.js`, zero Forge imports): normalizer, seven detectors,
   capped scoring, explanations, rebalancer. A thin service layer takes an injected Jira
   client, so the whole pipeline is unit-tested against raw Jira JSON fixtures (risky sprint,
-  healthy sprint, Kanban project): **50 node:test tests**, deterministic thanks to an injected clock.
+  healthy sprint, Kanban project): **53 node:test tests**, deterministic thanks to an injected clock.
 - **Security by design**: one scope (`read:jira-work`), no storage, no egress; LLM-supplied
   project and issue keys are validated before they reach JQL, so no JQL injection.
 - Thresholds (stale days, WIP limit, overload factor...) are configurable with
@@ -83,7 +90,7 @@ It shows up in four places, all backed by the same tested engine:
 - The same three actions power a Rovo agent *and* an MCP server, with no duplicated logic.
 - Fully explainable output: every risk says why, which issues, and what to do next.
 - Read-only, single-scope app that a security-conscious Jira admin can approve in a minute.
-- 50 fast, deterministic tests on realistic Jira payloads.
+- 53 fast, deterministic tests on realistic Jira payloads.
 
 ## What we learned
 
@@ -114,18 +121,19 @@ It shows up in four places, all backed by the same tested engine:
 
 ## Testing instructions (for judges)
 
-1. Open the installation link: **`<PASTE PRODUCTION INSTALL LINK>`** and install on a Jira
+1. Open the installation link: **https://developer.atlassian.com/console/install/c937ef91-c02c-41df-9ae2-b5e2813fec23?signature=AYABeIF2CEXOvKVpFBpW51lyKYwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbBck%2F0F5VtbeXLKxG9AM4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCCKO4BjyhzSMBlCMwIBEIA7Q5MIkc2ZpxPIA2dk%2BVQZeOr9xyhEsaImm7KINObsxoDj3Z02iPlX%2BYCPmiipJOZ61oa5lpVcoDfUSpYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEl9QoFxXXBh3%2Bt4bh8344pAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2B8H8StaldqwztxxaAgEQgDs3pXfxRcgYwC7U0p7fqBkObKtPMJdHPSOMwWwx47kd3fHpHSrupkFjnf02yqKzNxZkHeQw2xn4d7D1rQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAb9lquSBbHGydpsxcomnOu4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzYrdRqkYCk9QlmRzcCARCAOx21%2BaR2Na7dvccMFi2MbCszuOKZrP69E%2BMNMkyKrjqOyhrJnWaZwP8ZSN%2BpCoRU%2FO8k8CSk2kzajf%2BEAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE%2B7Hj7jywiARDGRdSPsBY%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL8OrvnSJTfEicgQjl81hRjBwfUIDxN5YY%2B7tLw1kHU5Q2xDbHAIQFhhFX5KdCYKXv0lh3P0Z1GkzTa9YgPg02%2BL%2Bc%3D&product=jira** and install on a Jira
    Cloud site where you are a site admin (Rovo must be active for the agent/MCP parts).
 2. You need a **Scrum** project with an **active sprint** that has a few issues. To get the
    full demo picture quickly, run our seed script against your site (creates ~11 issues, blocker
-   links, a sprint started 5 days ago, and mid-sprint additions):
+   links, a sprint started 5 days ago, and two late additions; scope creep counts issues added
+   more than 12 hours after sprint planning, so add another issue to the sprint later to see it):
    `JIRA_BASE_URL=... JIRA_EMAIL=... JIRA_API_TOKEN=... PROJECT_KEY=<KEY> node scripts/seed-demo.mjs`
-   (repo: `<PASTE GITHUB URL>`). Any existing sprint works too.
+   (repo: https://github.com/quietstack-labs/sprint-risk-radar). Any existing sprint works too.
 3. **Project page**: Jira → your project → sidebar **Apps → Sprint Risk Radar**.
 4. **Issue panel**: open any sprint issue → **Delivery risk** panel.
 5. **Rovo agent**: Rovo → Agents → **Sprint Risk Coach** → "How risky is the `<KEY>` sprint?"
 6. **MCP**: Atlassian Administration → Apps → Sites → your site → Connected apps → Sprint Risk
-   Radar → Tools → enable all three. Then add `https://mcp.atlassian.com/forge/<APP_ID_UUID>`
+   Radar → Tools → enable all three. Then add `https://mcp.atlassian.com/forge/c937ef91-c02c-41df-9ae2-b5e2813fec23`
    as an HTTP MCP server in your client (e.g. `claude mcp add --transport http sprint-risk-radar <url>`)
    and ask it to run `get-sprint-risk` for `<KEY>`.
 7. The "stale" signal needs in-progress issues with no update for 3 days. On a freshly

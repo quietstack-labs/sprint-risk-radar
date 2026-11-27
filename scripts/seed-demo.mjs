@@ -6,7 +6,9 @@
 //   [BOARD_ID=1] [ASSIGNEES=accountId1,accountId2] node scripts/seed-demo.mjs
 //
 // Creates ~11 issues, "Blocks" links, a sprint that started 5 days ago, starts it,
-// then adds 2 issues after the start (scope creep). Safe to re-run: it creates new issues.
+// then adds 2 issues after the start. Scope creep counts additions made more than
+// SRR_SCOPE_GRACE_HOURS (default 12) after planning, so those two only show as creep if you add
+// them later or lower the grace window on a demo environment. Safe to re-run: it creates new issues.
 import { resolveFieldMap } from '../src/engine/fields.js';
 
 const { JIRA_BASE_URL, JIRA_EMAIL, JIRA_API_TOKEN, PROJECT_KEY, BOARD_ID, ASSIGNEES } = process.env;

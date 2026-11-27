@@ -6,52 +6,59 @@ Deadline: **Tuesday 22 December 2026, 12:00 PT** (= 23 Dec 05:00 KST). Aim to su
 **18 Dec** to leave time for install-link testing.
 Devpost: <https://codegeist2026.devpost.com>. Category: **Apps for Software Teams**.
 
-Everything below needs your own accounts, so nothing here has been done yet. The code, tests,
-docs and git history are ready.
-
----
-
-## 0. Before you start (state of the build)
+## 0. Status (updated 27 Nov 2026, done autonomously)
 
 | Item | Status |
 |---|---|
-| Unit tests (`npm test`) | 50/50 pass (node:test, raw Jira JSON fixtures) |
-| `forge lint` | See "Lint result" at the bottom. Re-run after `forge register` |
-| `app.id` in `manifest.yml` | **Placeholder**: `forge register` replaces it |
-| Deployed / installed | No. Steps 2-4 below |
-| Screenshots / video | No. Steps 5-6 |
+| Unit tests (`npm test`) | **53/53 pass** |
+| `forge lint` (Forge CLI 16.0.0, logged in) | **No issues found**, with `app.rovo` enabled |
+| Forge app | Registered as **Sprint Risk Radar**, app id `c937ef91-c02c-41df-9ae2-b5e2813fec23`, Developer Space `quietstack-labs` |
+| Dev site | <https://quietstack-labs.atlassian.net> (Jira + Rovo active) |
+| Deployed | development + **production** (latest code) |
+| Installed on dev site | development **and** production installations (Jira) |
+| Demo data | Project **SRR "Checkout Squad"** (company-managed Scrum, board 3), active sprint "SRR Demo Sprint 2026-11-27" seeded with `scripts/seed-demo.mjs` + 2 mid-sprint additions (SRR-12, SRR-13). Demo users `dana.kim` and `maya.lopez` (@ratingplay.cc) were created on the site |
+| Dev env variables | `SRR_STALE_DAYS=0.005` (~7 min) and `SRR_SCOPE_GRACE_HOURS=0.05` (3 min) **on development only**, for the same-day demo. Production uses defaults |
+| Rovo agent | **Verified**: Sprint Risk Coach answers "How risky is our current sprint?" and "Who is overloaded and how should we rebalance?" from the page context, using the actions |
+| MCP tools | Enabled for the development installation in admin.atlassian.com (Connected apps → Sprint Risk Radar → Tools). **No external MCP client was connected yet** (needs interactive OAuth) |
+| Distribution | **Sharing with anyone**, Jira. Install link below (opens the install page, verified) |
+| Screenshots | `docs/screenshots/*.png`, referenced in README |
+| Demo video | `video/demo.mp4` (2:11, 1080p, TTS voice-over + captions). Git-ignored. **Not uploaded** |
+| Devpost | **Not started**: the browser was not logged in to devpost.com |
 
-### Unverified points (check during step 3)
+**Production installation link (Jira):**
 
-1. **`rovo:mcp` is in Preview.** Manifest follows the official reference
-   (developer.atlassian.com/platform/forge/manifest-reference/modules/rovo-mcp/, checked
-   27 Nov 2026): `key`, `name` (≤ 30 chars), `tools` = action keys. Only one `rovo:mcp` per app.
-2. **`app.rovo` block is commented out in `manifest.yml`.** The manifest reference says it is
-   required for `rovo:mcp` apps (mandatory from 5 Jan 2027), but the newest published schema,
-   `@forge/manifest` 13.9.1 (the one Forge CLI 16.0.0 uses), still rejects it: *"app should NOT
-   have additional property 'rovo'"*. Before 5 Jan 2027 (judging starts that day), run
-   `npm i -g @forge/cli@latest`, uncomment the block, and run `forge lint`. If it passes,
-   `forge deploy -e production`. If it doesn't, leave it out. Deploys done before the cut-off keep working.
-3. **Action `inputs` with `required: false` and `type: integer`** match the action reference,
-   but the hackathon tutorials only show required string inputs. If an action rejects an
-   optional input, make `projectKey` required.
-4. **Rovo `payload.context` shape** (where Rovo puts the current project/issue key) is not
-   fully documented. `projectKeyFrom()` in `src/service.js` checks `context.jira.projectKey`,
-   `context.jira.issueKey`, `context.projectKey`, `context.issueKey`. If the agent asks for the
-   project key even when you're on a Jira page, it's this. Just give the key.
-5. **External MCP endpoint**: `https://mcp.atlassian.com/forge/<appId>` (from the official
-   hello-world-rovo-mcp tutorial). The older RFC used `/v1/forge/<appId>`.
-6. **`scripts/seed-demo.mjs` was never run** (it needs your Jira site + API token). It verifies
-   link direction itself, but team-managed projects can name issue types or priorities
-   differently. Fix the names in the script if a create call fails.
-7. Forge CLI 15/16 need **Node ^22.23.4 or ^24.22.1**. This PC has Node 24.19.0, so upgrade
-   Node (`winget upgrade OpenJS.NodeJS.LTS` or nodejs.org) before installing the CLI.
+https://developer.atlassian.com/console/install/c937ef91-c02c-41df-9ae2-b5e2813fec23?signature=AYABeIF2CEXOvKVpFBpW51lyKYwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbBck%2F0F5VtbeXLKxG9AM4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCCKO4BjyhzSMBlCMwIBEIA7Q5MIkc2ZpxPIA2dk%2BVQZeOr9xyhEsaImm7KINObsxoDj3Z02iPlX%2BYCPmiipJOZ61oa5lpVcoDfUSpYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEl9QoFxXXBh3%2Bt4bh8344pAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2B8H8StaldqwztxxaAgEQgDs3pXfxRcgYwC7U0p7fqBkObKtPMJdHPSOMwWwx47kd3fHpHSrupkFjnf02yqKzNxZkHeQw2xn4d7D1rQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAb9lquSBbHGydpsxcomnOu4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzYrdRqkYCk9QlmRzcCARCAOx21%2BaR2Na7dvccMFi2MbCszuOKZrP69E%2BMNMkyKrjqOyhrJnWaZwP8ZSN%2BpCoRU%2FO8k8CSk2kzajf%2BEAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE%2B7Hj7jywiARDGRdSPsBY%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL8OrvnSJTfEicgQjl81hRjBwfUIDxN5YY%2B7tLw1kHU5Q2xDbHAIQFhhFX5KdCYKXv0lh3P0Z1GkzTa9YgPg02%2BL%2Bc%3D&product=jira
 
-8. **Nothing has run on Forge yet.** The UI Kit pages, resolver, Rovo actions and Forge
-   bundling have not been deployed. Only the engine/service layer is covered by tests, using a
-   fake Jira client. Expect one round of fixes after the first `forge deploy` + `forge logs`.
-9. Marketplace URLs in step 8 were correct per docs at time of writing. If one moved, start
-   at <https://developer.atlassian.com/platform/marketplace/>.
+### What you still need to do
+
+1. **Devpost**: log in at <https://codegeist2026.devpost.com>, **Join hackathon**, create the
+   project from DEVPOST.md (step 7 below), tick *Apps for Software Teams* + bonus *Rovo Agents*
+   and *Atlassian MCP*. Paste the install link and repo URL.
+2. **Video**: watch `video/demo.mp4`; upload it to YouTube as **Public** (or re-record with your own
+   voice using the same shots) and paste the URL in Devpost and DEVPOST.md.
+3. Optional: test the install link on a second free dev site; connect an MCP client
+   (`claude mcp add --transport http sprint-risk-radar https://mcp.atlassian.com/forge/c937ef91-c02c-41df-9ae2-b5e2813fec23`,
+   then `/mcp` to finish OAuth) and grab a screenshot for the MCP bonus.
+4. **Final submit** on Devpost before **22 Dec 2026 12:00 PT**.
+
+### Remaining unverified points
+
+1. **External MCP client call** (`mcp.atlassian.com/forge/<appId>`) has not been exercised; only the
+   admin "Expose tools" toggle was turned on. The same actions work through Rovo.
+2. **Rovo `payload.context`**: the agent resolved the project from the board/page context in our
+   test, so `projectKeyFrom()` works for that case. Issue-context resolution in Rovo was not tested.
+3. Team-managed projects were not tried (the demo project is company-managed).
+4. The demo site's dev environment has lowered thresholds (see table). Do not point judges at the
+   dev install; the install link is production with defaults.
+
+### Fixes made during the live run
+
+- Action descriptions shortened to ≤ 255 chars (CLI 16 lint); `app.rovo` block now accepted and enabled.
+- Scope creep: a backdated sprint start no longer turns the whole planned scope into "creep"
+  (baseline = later of start date and first sprint addition).
+- Top actions: one "swarm on X" action per shared blocker; no duplicate bottleneck action.
+- Stale durations shown in days / hours / minutes; issue panel facts on one line; clearer
+  rebalance wording.
 
 ---
 
@@ -222,18 +229,8 @@ Text for every field is in **DEVPOST.md**. Field by field:
 
 ---
 
-## Lint result (27 Nov 2026, build machine, not logged in)
+## Lint result (27 Nov 2026, Forge CLI 16.0.0 via npx node@24, logged in)
 
-- `npx @forge/cli@latest` (16.0.0) **won't start on this PC**: it needs Node ^22.23.4 / ^24.22.1, and
-  this PC has 24.19.0.
-- With Forge CLI **14.2.0** (last version that runs on Node 24.19), `forge lint`:
-  - with `app.rovo` → **schema error** `app should NOT have additional property 'rovo'`
-    (same with the latest `@forge/manifest` 13.9.1 schema swapped in);
-  - without `app.rovo` (current manifest) → the **manifest schema validation passes** (all modules
-    incl. `rovo:agent`, `rovo:mcp`, `action`, `jira:projectPage`, `jira:issuePanel`), then lint
-    stops with `Error: Not logged in`. The code-level lint rules (scopes vs API calls) did
-    **not** run.
-- Extra checks done instead: all `.js/.jsx` files transpile cleanly (TypeScript transpiler, JSX);
-  every `@forge/react` component used exists in `@forge/react` 12.6.0 typings; 50/50 unit tests pass.
-- **To do after `forge login`:** `forge lint` (expect clean; if it flags a missing scope, run
-  `forge lint --fix`, which adds it to `permissions.scopes`).
+- `forge lint`: **No issues found** (manifest includes `app.rovo`, `rovo:agent`, `rovo:mcp`,
+  3 `action`s, `jira:projectPage`, `jira:issuePanel`).
+- Earlier CLI 16 lint errors and fixes: action `description` max 255 characters (shortened).

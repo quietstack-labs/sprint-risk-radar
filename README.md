@@ -89,14 +89,42 @@ The same action modules are used by the Rovo agent and exposed through `rovo:mcp
 external agent gets exactly the same, tested behaviour. See [`skill.md`](skill.md) for the
 agent playbook.
 
+## Try it
+
+- **Install on your Jira Cloud site** (site admin, production build):
+  [Sprint Risk Radar installation link](https://developer.atlassian.com/console/install/c937ef91-c02c-41df-9ae2-b5e2813fec23?signature=AYABeIF2CEXOvKVpFBpW51lyKYwAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBbBck%2F0F5VtbeXLKxG9AM4QAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDCCKO4BjyhzSMBlCMwIBEIA7Q5MIkc2ZpxPIA2dk%2BVQZeOr9xyhEsaImm7KINObsxoDj3Z02iPlX%2BYCPmiipJOZ61oa5lpVcoDfUSpYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEl9QoFxXXBh3%2Bt4bh8344pAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM%2B8H8StaldqwztxxaAgEQgDs3pXfxRcgYwC7U0p7fqBkObKtPMJdHPSOMwWwx47kd3fHpHSrupkFjnf02yqKzNxZkHeQw2xn4d7D1rQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAb9lquSBbHGydpsxcomnOu4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzYrdRqkYCk9QlmRzcCARCAOx21%2BaR2Na7dvccMFi2MbCszuOKZrP69E%2BMNMkyKrjqOyhrJnWaZwP8ZSN%2BpCoRU%2FO8k8CSk2kzajf%2BEAgAAAAAMAAAQAAAAAAAAAAAAAAAAAE%2B7Hj7jywiARDGRdSPsBY%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL8OrvnSJTfEicgQjl81hRjBwfUIDxN5YY%2B7tLw1kHU5Q2xDbHAIQFhhFX5KdCYKXv0lh3P0Z1GkzTa9YgPg02%2BL%2Bc%3D&product=jira)
+- Then open any Scrum project → **Sprint Risk Radar** tab (project page), an issue's
+  **Delivery risk** panel, or Rovo → **Sprint Risk Coach**.
+
 ## Screenshots
 
-> _Placeholders: add after the first deploy (see SUBMIT.md, "Capture screenshots")._
->
-> - `docs/screenshot-project-page.png`: score card, top actions and risk list
-> - `docs/screenshot-issue-panel.png`: issue panel on a blocked issue
-> - `docs/screenshot-rovo-agent.png`: Sprint Risk Coach answering "How risky is our sprint?"
-> - `docs/screenshot-mcp-client.png`: an MCP client calling `get-sprint-risk`
+Captured on a live Jira Cloud site with the seeded demo sprint (`scripts/seed-demo.mjs`). The demo
+site lowers the stale threshold to minutes with `forge variables` (default: 3 days).
+
+**Project page**: score, level and today's top actions
+
+![Project page](docs/screenshots/project-page.png)
+
+**Ranked risks**: every risk names the issues, explains why and says what to do next
+
+![Risk list](docs/screenshots/project-page-risks.png)
+
+**Rebalance proposal and score breakdown** (read-only: nothing is changed in Jira)
+
+![Rebalance and breakdown](docs/screenshots/project-page-rebalance.png)
+
+**Issue panel**: why *this* issue is at risk
+
+![Issue panel](docs/screenshots/issue-panel.png)
+
+**Rovo agent "Sprint Risk Coach"**
+
+![Rovo agent](docs/screenshots/rovo-agent.png)
+![Rovo agent rebalance](docs/screenshots/rovo-agent-rebalance.png)
+
+**MCP tools enabled** for the app in Atlassian Administration (`rovo:mcp`)
+
+![MCP tools enabled](docs/screenshots/mcp-tools-enabled.png)
 
 Offline preview of the exact same engine output:
 
@@ -115,7 +143,7 @@ src/service.js            Orchestration with an injected Jira client (unit-teste
 src/jira/client.js        @forge/api requestJira: /field and /search/jql with pagination
 src/engine/*.js           Pure risk engine: normalize, fields, detectors, score, rebalance
 src/frontend/*.jsx        UI Kit (@forge/react) project page and issue panel
-test/*.test.js            node:test suites (50 tests) on raw Jira JSON fixtures
+test/*.test.js            node:test suites (53 tests) on raw Jira JSON fixtures
 test/fixtures/*.json      Raw /field and /search/jql responses (risky, healthy, kanban)
 scripts/                  demo.js (offline report), make-fixtures.mjs (regenerate fixtures)
 skill.md                  Open-source skill for third-party agents using the MCP tools
@@ -127,9 +155,8 @@ DEVPOST.md                Devpost project description draft
 
 ```bash
 npm install
-npm test                  # 50 unit tests, no network, no Forge login needed
-npm install -g @forge/cli # needs Node ^22.23.4 or ^24.22.1 for CLI 15+
-forge lint
+npm test                  # 53 unit tests, no network, no Forge login needed
+npx -y -p node@24 -p @forge/cli@16 forge lint   # Forge CLI 16 without upgrading the system Node
 ```
 
 Thresholds live in `src/engine/config.js` (`staleDays`, `wipLimit`, `overloadFactor`, caps...).
